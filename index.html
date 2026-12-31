@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Emergency Wallet Card</title>
+<style>
+body{font:16px/1.4 system-ui;max-width:36rem;margin:2rem auto;padding:0 1rem}
+label{display:block;margin:.5rem 0}input{font:inherit;width:100%;box-sizing:border-box}
+#card{border:2px dashed #000;width:85.6mm;min-height:54mm;box-sizing:border-box;padding:3mm;font-size:8pt;line-height:1.3;overflow-wrap:anywhere;background:#fff;color:#000}
+#card b{font-size:10pt}
+@media print{body{margin:0}.screen{display:none}}
+</style>
+<div class="screen">
+<h1>Emergency Wallet Card</h1>
+<p>Fill this in, print at 100% scale, cut it out and keep it in your wallet. If it comes out taller than a bank card, fold it. Nothing is saved or sent anywhere.</p>
+<form id="form">
+<label>Name<input name="Name" maxlength="50"></label>
+<label>Date of birth<input name="Born" maxlength="20"></label>
+<label>Emergency contact and phone<input name="Contact" maxlength="70"></label>
+<label>Allergies<input name="Allergies" maxlength="90"></label>
+<label>Medical conditions<input name="Conditions" maxlength="90"></label>
+<label>Medicines<input name="Medicines" maxlength="140"></label>
+<label>Doctor and phone<input name="Doctor" maxlength="60"></label>
+</form>
+<p><button onclick="print()">Print card</button></p>
+<p>Also set up the Medical ID or emergency information on your phone.</p>
+</div>
+<div id="card"></div>
+<script>
+const form = document.getElementById('form');
+function draw() {
+  const card = document.getElementById('card');
+  card.textContent = '';
+  card.appendChild(document.createElement('b')).textContent = 'EMERGENCY INFORMATION';
+  for (const input of form.elements) {
+    const line = card.appendChild(document.createElement('div'));
+    line.textContent = input.name + ': ' + (input.value || '________');
+  }
+  card.appendChild(document.createElement('div')).textContent = 'Updated: ' + new Date().toLocaleDateString();
+}
+form.addEventListener('input', draw);
+draw();
+</script>
+</html>
